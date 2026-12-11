@@ -9,7 +9,7 @@ A Layer-4 load balancer written from scratch with Python sockets. It spreads cli
 - **Three scheduling algorithms.** Round robin, least connections, and source-IP hash (sticky sessions).
 - **Health checks.** An active TCP/HTTP probe every second marks a server DOWN after 2 failures and UP after 2 successes. A passive retry means a request that hits a just-crashed server is retried on another one.
 - **Live dashboard.** Kill or restart servers, switch algorithms, generate traffic, run burst tests. It shows per-second charts, availability, throughput, latency and an event log. Works offline.
-- **Wireshark-verifiable.** Every request is visible as two separate TCP connections (20 packets). A reference capture is included.
+- **Wireshark-verifiable.** Every request is visible as two separate TCP connections (20 packets).
 
 ## Measured results
 
@@ -45,7 +45,7 @@ The client only knows `127.0.0.1:8080`. For each connection, the balancer picks 
 Requires **Python 3.8+**. Nothing else.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/SanyogPardeshi23/tcp-load-balancer.git
 cd tcp-load-balancer
 python dashboard.py
 ```
@@ -90,8 +90,6 @@ On Windows, `start_demo_windows.bat` opens each of these in its own window.
 | `tcp.dstport == 9002 && tcp.len > 0` | In *Statistics → I/O Graph*: web-2's traffic drops to zero at the crash |
 | `tcp.stream eq 0` | Right-click → *Follow → TCP Stream* to read one full exchange |
 
-`captures/sample_capture_reference.pcap` holds a reference trace: 3 requests, web-2 killed, 3 more requests.
-
 ## Project structure
 
 ```
@@ -102,12 +100,7 @@ tcp-load-balancer/
 ├── dashboard.py                 # launcher + JSON API + serves the web frontend (:5000)
 ├── dashboard.html               # the frontend (vanilla JS/SVG, no external requests)
 ├── start_dashboard_windows.bat  # one-click dashboard launch
-├── start_demo_windows.bat       # every component in its own window
-├── captures/
-│   └── sample_capture_reference.pcap
-├── docs/
-    └── dashboard.png
-
+└── start_demo_windows.bat       # every component in its own window
 ```
 
 ## How it works
